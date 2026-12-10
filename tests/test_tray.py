@@ -103,16 +103,16 @@ def test_the_menu_follows_the_loop_and_sending(setup):
     status = c.status()
     assert (status.dashboard, status.loop) == ("running", "stopped")
     labels = [r.label for r in tray.menu_items(status, False)]
-    assert "Start Sellbird" in labels and "Pause sending" in labels
+    assert "Start Rescoldo" in labels and "Pause sending" in labels
 
-    assert c.start_loop() == "Sellbird started."
+    assert c.start_loop() == "Rescoldo started."
     assert c.pause_sending() == "Sending is paused."
     status = c.status()
     assert tray.state_label(status) == "running, sending paused"
     assert tray.icon_state(status) == "paused"
     labels = [r.label for r in tray.menu_items(status, True)]
-    assert "Stop Sellbird" in labels and "Resume sending" in labels
-    assert c.resume_sending() == "Sending resumed." and c.stop_loop() == "Sellbird stopped."
+    assert "Stop Rescoldo" in labels and "Resume sending" in labels
+    assert c.resume_sending() == "Sending resumed." and c.stop_loop() == "Rescoldo stopped."
     posts = [r for r in fake.requests if r.method == "POST"]
     assert all(r.headers["authorization"] == f"Bearer {fake.token}" for r in posts)
 
@@ -158,10 +158,10 @@ def test_actions_run_off_the_menu_thread_and_refresh(setup):
                        ui=lambda fn: None)
     app.refresh()
     items = app.menu_items()
-    start = next(i for i in items if i.label == "Start Sellbird")
+    start = next(i for i in items if i.label == "Start Rescoldo")
     start.action(None, start)
     assert fake.running and ran
-    assert any(i.label == "Stop Sellbird" for i in app.menu_items())
+    assert any(i.label == "Stop Rescoldo" for i in app.menu_items())
 
 
 def test_no_tray_without_pystray(tmp_path, monkeypatch):
@@ -200,11 +200,11 @@ def test_icon_is_the_bird_with_a_state_dot():
     pytest.importorskip("PIL")
     from sellbird.desktop.tray import COLORS, make_icon
 
-    for dark, bird in ((True, (255, 255, 255)), (False, (29, 29, 31))):
+    for dark, bird in ((True, (232, 84, 30)), (False, (232, 84, 30))):
         image = make_icon("running", dark)
         assert image.size == (64, 64)
         pixels = [image.getpixel((x, y)) for x in range(64) for y in range(64)]
-        # the swallow is drawn in the bar's contrasting color, not one flat circle
+        # the phoenix is drawn in Arrebol on either bar, not one flat circle
         assert sum(1 for p in pixels if p[3] > 200 and p[:3] == bird) > 200
         assert image.getpixel((0, 0))[3] == 0
     for state, hex_ in COLORS.items():

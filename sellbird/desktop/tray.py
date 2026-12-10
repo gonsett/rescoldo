@@ -215,10 +215,10 @@ class TrayController:
         return body.get("message") or UNREACHABLE
 
     def start_loop(self) -> str:
-        return self._post("/api/sellbird/start", "Sellbird started.")
+        return self._post("/api/sellbird/start", "Rescoldo started.")
 
     def stop_loop(self) -> str:
-        return self._post("/api/sellbird/stop", "Sellbird stopped.")
+        return self._post("/api/sellbird/stop", "Rescoldo stopped.")
 
     def pause_sending(self) -> str:
         return self._post("/api/sending/pause", "Sending is paused.")
@@ -258,12 +258,12 @@ def icon_state(status: TrayStatus) -> str:
 
 def menu_items(status: TrayStatus, autostart_on: bool) -> list[MenuRow]:
     up = status.dashboard == "running" and not status.error
-    rows = [MenuRow(f"Sellbird: {state_label(status)}", None, False),
+    rows = [MenuRow(f"Rescoldo: {state_label(status)}", None, False),
             MenuRow("Open dashboard", "open", status.dashboard == "running")]
     if status.loop == "running":
-        rows.append(MenuRow("Stop Sellbird", "stop_loop", up))
+        rows.append(MenuRow("Stop Rescoldo", "stop_loop", up))
     else:
-        rows.append(MenuRow("Start Sellbird", "start_loop", up))
+        rows.append(MenuRow("Start Rescoldo", "start_loop", up))
     if status.sending_paused:
         rows.append(MenuRow("Resume sending", "resume_sending", up))
     else:
@@ -271,15 +271,28 @@ def menu_items(status: TrayStatus, autostart_on: bool) -> list[MenuRow]:
     if status.dashboard == "stopped":
         rows.append(MenuRow("Start the dashboard", "start_dashboard", True))
     rows.append(MenuRow("Start at login", "toggle_autostart", True, checked=autostart_on))
-    rows.append(MenuRow("Quit (Sellbird keeps running)" if up else "Quit", "quit", True))
+    rows.append(MenuRow("Quit (Rescoldo keeps running)" if up else "Quit", "quit", True))
     return rows
 
 
-# The Sellbird swallow, from sellbird/web/sellbird-mark.svg (viewBox 0 0 1040 640).
-BIRD_PATH = ("M83 0C246 47 417 91 562 157C676 209 759 258 744 314C813 257 896 239 954 301"
-             "L1034 324L944 359C837 473 731 548 563 524C506 516 464 513 427 519L0 631L407 406"
-             "L224 213L555 300L420 428L663 315L630 281C407 229 264 237 83 0Z")
-BIRD_BOX = (1040, 640)
+# The Rescoldo phoenix in one ink, as in sellbird/web/sellbird-mark.svg (viewBox 0 0 1010 770):
+# four closed outlines, each filled on its own (see bird_outlines).
+BIRD_PATH = ("M505 15L473 18L442 25L413 34L386 46L360 62L339 77L313 100L287 126L376 172L457 207L51"
+              "3 227L565 239L631 246L683 244L712 239L750 227L767 220L788 206L823 188L825 191L841 18"
+              "3L898 147L938 117L1005 55L955 72L929 77L900 80L869 78L792 65L624 24L572 16ZM263 133L"
+              "232 129L211 130L161 137L127 147L98 161L72 179L52 198L36 222L22 248L13 275L50 257L146"
+              " 224L188 212L217 208L270 208L342 214L391 223L430 234L370 190ZM32 285L66 275L100 270L"
+              "137 271L169 277L205 291L234 308L263 331L289 357L320 396L341 430L359 464L381 519L395 "
+              "567L403 609L406 653L406 702L457 637L478 600L490 574L507 518L516 427L534 480L543 535L"
+              "542 614L535 677L526 725L547 679L559 643L567 599L571 557L572 528L568 485L564 459L550 "
+              "407L530 362L500 312L482 288L463 266L420 246L377 234L305 224L252 221L228 221L196 225L"
+              "156 235L46 274L14 291ZM547 724L589 677L626 627L647 593L670 543L686 496L694 451L696 4"
+              "09L693 346L728 406L743 441L758 483L772 535L779 569L790 649L814 560L824 510L831 462L8"
+              "33 426L832 365L830 334L821 297L809 263L788 228L768 239L753 246L714 257L680 263L627 2"
+              "63L555 255L501 242L440 220L482 260L503 271L499 280L528 323L551 364L568 404L580 446L5"
+              "86 480L589 521L589 561L586 595L580 635L573 660Z")
+BIRD_BOX = (1010, 770)
+BIRD_FILL = "#E8541E"  # Arrebol, the same on a light or a dark bar
 
 
 def bird_points(width: float, height: float, x0: float = 0, y0: float = 0,
@@ -321,6 +334,20 @@ def bird_points(width: float, height: float, x0: float = 0, y0: float = 0,
     return [(x0 + x * sx, y0 + y * sy) for x, y in pts]
 
 
+def bird_outlines(width: float, height: float, x0: float = 0, y0: float = 0
+                  ) -> list[list[tuple[float, float]]]:
+    """Each closed outline of BIRD_PATH as its own polygon, scaled like bird_points."""
+    import re
+
+    sx, sy = width / BIRD_BOX[0], height / BIRD_BOX[1]
+    outlines = []
+    for sub in re.findall(r"M[^MZ]*Z?", BIRD_PATH):
+        nums = [float(t) for t in re.findall(r"-?\d+(?:\.\d+)?", sub)]
+        outlines.append([(x0 + nums[i] * sx, y0 + nums[i + 1] * sy)
+                         for i in range(0, len(nums) - 1, 2)])
+    return outlines
+
+
 def _dark_bar() -> bool:
     """Whether the bar behind the icon is dark: macOS dark mode, and Windows' taskbar."""
     if sys.platform != "darwin":
@@ -341,7 +368,7 @@ def draw_icon(state: str, dark: bool, width: int, height: int):
     """The Sellbird swallow filling a width x height pixel image, with a dot
     in the state's color tucked under the wing. Drawn at 4x and shrunk, so
     edges stay smooth at any size."""
-    from PIL import Image, ImageDraw
+    from PIL import Image, ImageChops, ImageDraw
 
     ss = 4
     w, h = width * ss, height * ss
@@ -352,8 +379,13 @@ def draw_icon(state: str, dark: bool, width: int, height: int):
     unit = min((w - (r if w > h * 1.4 else 0)) / BIRD_BOX[0], h * 0.94 / BIRD_BOX[1])
     bird_w, bird_h = BIRD_BOX[0] * unit, BIRD_BOX[1] * unit
     left, top = 0 if w > h * 1.4 else (w - bird_w) / 2, (h - bird_h) / 2
-    draw.polygon(bird_points(bird_w, bird_h, left, top),
-                 fill="#ffffff" if dark else "#1d1d1f")
+    # even-odd over the outlines, so an outline inside another stays a hole
+    shape = Image.new("1", (w, h), 0)
+    for outline in bird_outlines(bird_w, bird_h, left, top):
+        piece = Image.new("1", (w, h), 0)
+        ImageDraw.Draw(piece).polygon(outline, fill=1)
+        shape = ImageChops.logical_xor(shape, piece)
+    image.paste(BIRD_FILL, mask=shape.convert("L"))
     cx, cy = w - r - ring, h - r - ring
     hole = Image.new("L", (w, h), 0)  # a clear ring so the dot reads over the wing
     ImageDraw.Draw(hole).ellipse((cx - r - ring, cy - r - ring, cx + r + ring, cy + r + ring),
@@ -475,7 +507,7 @@ class TrayApp:
         def show():
             if self.icon is not None:
                 try:
-                    self.icon.notify(message, "Sellbird")
+                    self.icon.notify(message, "Rescoldo")
                 except Exception:
                     logger.debug("Notification not shown")
         self._ui(show)
@@ -590,7 +622,7 @@ def run_tray(data_dir: Path, port: int | None = None, *,
             if refresh_every:
                 threading.Thread(target=refresher, daemon=True).start()
 
-        icon = pystray.Icon("sellbird", icon=make_icon("stopped"), title="Sellbird",
+        icon = pystray.Icon("sellbird", icon=make_icon("stopped"), title="Rescoldo",
                             menu=pystray.Menu(app.menu_items))
         _sharp_on_retina(icon)
         app.icon = icon

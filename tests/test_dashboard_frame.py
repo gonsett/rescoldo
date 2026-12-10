@@ -60,7 +60,7 @@ def test_the_layout_sizes_to_its_own_frame():
     # Window-width rules are left only for the dialog, which lives outside the frame.
     window_rules = re.findall(r"@media \(max-width: \d+px\) \{ (\S+)", css)
     assert set(window_rules) <= {".modal-stats", ".provider-picks"}
-    assert "#1D4ED8" not in css and "#244B62" in css   # Pale Harbor, not the old blue
+    assert "#1D4ED8" not in css and "#B93A12" in css   # Rescoldo Brasa 600, not the old blue
 
 
 def test_a_screen_fragment_survives_and_a_token_fragment_does_not():

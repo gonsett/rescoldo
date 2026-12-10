@@ -63,20 +63,20 @@
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 
   /* Pale Harbor, light. */
-  --surface: #FFFFFF; --subtle: #F2F5F3; --hover: #F6F8F7; --chip: #F2F5F3;
-  --line: #E3E8E5; --line2: #D3DAD6; --field-edge: #7F8A94;
-  --fg: #15212A; --fg2: #56636D; --fg3: #6B767E;
-  --accent: #244B62; --accent-h: #1B3A4C; --on: #FFFFFF; --soft: #E9F0F4;
-  --accent-line: #C9DAE4; --chart-muted: #BFD3DF;
-  --good: #16794A; --good-bg: #E7F4EC;
-  --wait: #8A4B06; --wait-bg: #FCF2DF;
-  --bad:  #AB2A1F; --bad-bg:  #FCEBE9;
-  --active: #244B62; --active-bg: #E9F0F4;
-  --note: #56636D; --note-bg: #F2F5F3;
-  --track: #E3E8E5; --canvas: #E9ECE9;
-  --c1: #244B62; --c2: #B4621A; --c3: #6B7F2A; --c4: #7A4E8C;
-  --dock-shadow: 0 0 0 1px rgb(24 44 58 / .08), 0 2px 4px rgb(24 44 58 / .08), 0 18px 40px -12px rgb(24 44 58 / .35);
-  --shadow-pop: 0 0 0 1px rgb(24 44 58 / .08), 0 16px 40px -12px rgb(24 44 58 / .3);
+  --surface: #FFFFFF; --subtle: #FAF7F4; --hover: #FCFAF8; --chip: #F6F1EC;
+  --line: #EDE5DE; --line2: #DED3CA; --field-edge: #8A7B71;
+  --fg: #3A2C25; --fg2: #66574E; --fg3: #75655B;
+  --accent: #B93A12; --accent-h: #9A2F0E; --on: #FFFFFF; --soft: #FBEDE6;
+  --accent-line: #F2CDBD; --chart-muted: #EEC6B4;
+  --good: #1E7A4C; --good-bg: #E8F4EC;
+  --wait: #8C5A00; --wait-bg: #FBF1DC;
+  --bad:  #B0213A; --bad-bg:  #FBE9EC;
+  --active: #B93A12; --active-bg: #FBEDE6;
+  --note: #66574E; --note-bg: #FAF7F4;
+  --track: #EDE5DE; --canvas: #F3EDE7;
+  --c1: #B93A12; --c2: #2F5F86; --c3: #6B7F2A; --c4: #7A4E8C;
+  --dock-shadow: 0 0 0 1px rgb(58 44 37 / .08), 0 2px 4px rgb(58 44 37 / .08), 0 18px 40px -12px rgb(58 44 37 / .32);
+  --shadow-pop: 0 0 0 1px rgb(58 44 37 / .08), 0 16px 40px -12px rgb(58 44 37 / .28);
   color-scheme: light;
 
   /* Names the components below were written against. */
@@ -99,36 +99,36 @@
 /* Pale Harbor, dark. Declared twice on purpose: once for an explicit
    choice, once for the system preference when none is chosen. */
 :root[data-theme='dark'] {
-  --surface: #151C21; --subtle: #1C252B; --hover: #1A2228; --chip: #1C252B;
-  --line: #243038; --line2: #2F3C45; --field-edge: #6B7680;
-  --fg: #E8EDF0; --fg2: #A3AFB7; --fg3: #8A96A0;
-  --accent: #7FB3D1; --accent-h: #A3CBE2; --on: #0C1A22; --soft: #17303E;
-  --accent-line: #24475B; --chart-muted: #2B4455;
+  --surface: #1C1512; --subtle: #241B17; --hover: #211915; --chip: #241B17;
+  --line: #392C26; --line2: #4A3A31; --field-edge: #8A796E;
+  --fg: #F3EEEA; --fg2: #C7B9B0; --fg3: #AB9B91;
+  --accent: #FF7A45; --accent-h: #FF9668; --on: #2A1008; --soft: #3A2016;
+  --accent-line: #5C2F1C; --chart-muted: #4F3326;
   --good: #6FD19B; --good-bg: #12291D;
   --wait: #F0BE6A; --wait-bg: #2B2112;
-  --bad:  #F08A7E; --bad-bg:  #2E1715;
-  --active: #7FB3D1; --active-bg: #17303E;
-  --note: #A3AFB7; --note-bg: #1C252B;
-  --track: #243038; --canvas: #0A0E11;
-  --c1: #A3C9DE; --c2: #E9A45B; --c3: #B5C76A; --c4: #C7A0D8;
+  --bad:  #F2899B; --bad-bg:  #33161C;
+  --active: #FF7A45; --active-bg: #3A2016;
+  --note: #C7B9B0; --note-bg: #241B17;
+  --track: #392C26; --canvas: #110C0A;
+  --c1: #FF9668; --c2: #8DB6D8; --c3: #B5C76A; --c4: #C7A0D8;
   --dock-shadow: 0 0 0 1px rgb(255 255 255 / .09), 0 18px 40px -12px rgb(0 0 0 / .7);
   --shadow-pop: 0 0 0 1px rgb(255 255 255 / .09), 0 16px 40px -8px rgb(0 0 0 / .6);
   color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --surface: #151C21; --subtle: #1C252B; --hover: #1A2228; --chip: #1C252B;
-    --line: #243038; --line2: #2F3C45; --field-edge: #6B7680;
-    --fg: #E8EDF0; --fg2: #A3AFB7; --fg3: #8A96A0;
-    --accent: #7FB3D1; --accent-h: #A3CBE2; --on: #0C1A22; --soft: #17303E;
-    --accent-line: #24475B; --chart-muted: #2B4455;
+    --surface: #1C1512; --subtle: #241B17; --hover: #211915; --chip: #241B17;
+    --line: #392C26; --line2: #4A3A31; --field-edge: #8A796E;
+    --fg: #F3EEEA; --fg2: #C7B9B0; --fg3: #AB9B91;
+    --accent: #FF7A45; --accent-h: #FF9668; --on: #2A1008; --soft: #3A2016;
+    --accent-line: #5C2F1C; --chart-muted: #4F3326;
     --good: #6FD19B; --good-bg: #12291D;
     --wait: #F0BE6A; --wait-bg: #2B2112;
-    --bad:  #F08A7E; --bad-bg:  #2E1715;
-    --active: #7FB3D1; --active-bg: #17303E;
-    --note: #A3AFB7; --note-bg: #1C252B;
-    --track: #243038; --canvas: #0A0E11;
-    --c1: #A3C9DE; --c2: #E9A45B; --c3: #B5C76A; --c4: #C7A0D8;
+    --bad:  #F2899B; --bad-bg:  #33161C;
+    --active: #FF7A45; --active-bg: #3A2016;
+    --note: #C7B9B0; --note-bg: #241B17;
+    --track: #392C26; --canvas: #110C0A;
+    --c1: #FF9668; --c2: #8DB6D8; --c3: #B5C76A; --c4: #C7A0D8;
     --dock-shadow: 0 0 0 1px rgb(255 255 255 / .09), 0 18px 40px -12px rgb(0 0 0 / .7);
     --shadow-pop: 0 0 0 1px rgb(255 255 255 / .09), 0 16px 40px -8px rgb(0 0 0 / .6);
     color-scheme: dark;
@@ -199,9 +199,13 @@ svg.icon { width: 16px; height: 16px; flex: none; stroke: currentColor; fill: no
   display: inline-flex; align-items: center; min-height: 44px; flex: none;
   color: var(--fg); text-decoration: none; border-radius: 8px;
 }
+.brandbtn::before {
+  content: ''; display: block; flex: none; width: 37px; height: 28px; margin-right: 9px;
+  background: url('/static/rescoldo-fenix.svg') center / contain no-repeat;
+}
 /* The real signature file, drawn as a mask so it takes the text colour. */
 .logo {
-  display: block; height: 22px; aspect-ratio: 136.161 / 32; background: currentColor;
+  display: block; height: 19px; aspect-ratio: 3744 / 730; background: currentColor;
   -webkit-mask: url('/static/sellbird-signature.svg') center / contain no-repeat;
           mask: url('/static/sellbird-signature.svg') center / contain no-repeat;
 }
@@ -1009,7 +1013,7 @@ select.form-input { padding-right: 8px; }
 .status-big .label.running { color: var(--good); }
 .status-meta { font-size: var(--fs-ui); color: var(--text-3); min-height: 20px; }
 .log-viewer {
-  background: #0E1114; color: #C9D2D9; border-radius: var(--r-md);
+  background: #1C1512; color: #E4D9D2; border-radius: var(--r-md);
   padding: var(--sp-4); font-family: var(--mono); font-size: 12px; line-height: 1.7;
   height: 380px; overflow-y: auto; overscroll-behavior: contain; white-space: pre-wrap;
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
@@ -1430,13 +1434,13 @@ button.row { border-radius: 0; }
    ══════════════════════════════════════════════════════════════ */
 
 :root {
-  --paper: #FAFBF9;
-  --good-line: #BFE3CD; --wait-line: #F0D29B; --bad-line: #F3C2BC;
+  --paper: #FAF7F4;
+  --good-line: #BFE3CD; --wait-line: #EED59E; --bad-line: #F0BFC8;
   --active-line: var(--accent-line); --note-line: var(--line);
-  --good-solid: #22A364; --wait-solid: #E09A1E; --bad-solid: #DC4637;
-  --shadow-xs: 0 1px 2px rgb(21 33 42 / .06);
-  --dock-shadow: 0 1px 2px rgb(21 33 42 / .06), 0 8px 24px rgb(21 33 42 / .10);
-  --shadow-pop: 0 1px 2px rgb(21 33 42 / .06), 0 12px 32px rgb(21 33 42 / .14);
+  --good-solid: #22A364; --wait-solid: #D9951A; --bad-solid: #C8304B;
+  --shadow-xs: 0 1px 2px rgb(58 44 37 / .06);
+  --dock-shadow: 0 1px 2px rgb(58 44 37 / .06), 0 8px 24px rgb(58 44 37 / .10);
+  --shadow-pop: 0 1px 2px rgb(58 44 37 / .06), 0 12px 32px rgb(58 44 37 / .14);
   --shadow-border: 0 0 0 1px var(--line);
   --btn-shadow: var(--shadow-xs);
   --r-panel: 14px; --r-ctl: 8px; --r-tile: 10px;
@@ -1444,18 +1448,18 @@ button.row { border-radius: 0; }
   --fs-body: 0.875rem;
 }
 :root[data-theme='dark'] {
-  --paper: #0F1418;
-  --good-line: #1F4A33; --wait-line: #4D3A17; --bad-line: #55271F;
-  --good-solid: #3CBF78; --wait-solid: #E0A43A; --bad-solid: #E06253;
+  --paper: #171110;
+  --good-line: #1F4A33; --wait-line: #4D3A17; --bad-line: #58222D;
+  --good-solid: #3CBF78; --wait-solid: #E0A43A; --bad-solid: #E5566F;
   --shadow-xs: 0 1px 2px rgb(0 0 0 / .35);
   --dock-shadow: 0 1px 2px rgb(0 0 0 / .4), 0 10px 28px rgb(0 0 0 / .45);
   --shadow-pop: 0 1px 2px rgb(0 0 0 / .4), 0 12px 32px rgb(0 0 0 / .5);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --paper: #0F1418;
-    --good-line: #1F4A33; --wait-line: #4D3A17; --bad-line: #55271F;
-    --good-solid: #3CBF78; --wait-solid: #E0A43A; --bad-solid: #E06253;
+    --paper: #171110;
+    --good-line: #1F4A33; --wait-line: #4D3A17; --bad-line: #58222D;
+    --good-solid: #3CBF78; --wait-solid: #E0A43A; --bad-solid: #E5566F;
     --shadow-xs: 0 1px 2px rgb(0 0 0 / .35);
     --dock-shadow: 0 1px 2px rgb(0 0 0 / .4), 0 10px 28px rgb(0 0 0 / .45);
     --shadow-pop: 0 1px 2px rgb(0 0 0 / .4), 0 12px 32px rgb(0 0 0 / .5);
