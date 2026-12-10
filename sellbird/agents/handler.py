@@ -1133,7 +1133,7 @@ class Handler:
                 action_type="escalation",
                 agent="handler",
                 details={"prospect_email": lead_email,
-                         "reason": "Sellbird's answer was held: " + "; ".join(held_reasons)[:200],
+                         "reason": "Rescoldo's answer was held: " + "; ".join(held_reasons)[:200],
                          "reply_preview": reply_text[:200]},
             )
             logger.warning(f"Handler: answer to {lead_email} held ({held_reasons}). Handed to you.")

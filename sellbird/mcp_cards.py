@@ -232,7 +232,7 @@ def needs_you_card(outbox: dict, conversations, leads: dict, social: dict, texti
         why = HANDED_WHY.get(str(c.get("intent") or ""), "")
         who = " ".join(x for x in (c.get("first_name"), c.get("last_name")) if x) or c.get("company") or ""
         rows.append({"title": "A conversation needs you" if not who else f"{who} needs a reply from you",
-                     "detail": "Sellbird handed it to you" + (f": {why}" if why else "") + ". Reply yourself, then close it or hand it back.",
+                     "detail": "Rescoldo handed it to you" + (f": {why}" if why else "") + ". Reply yourself, then close it or hand it back.",
                      "tag": "Needs you", "tone": "bad", "page": "conversations", "action": "Review"})
     for lead in [x for x in (leads.get("leads") or []) if x.get("status") in ("new", "unreadable")][:4]:
         rows.append({"title": _lead_name(lead),

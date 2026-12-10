@@ -344,7 +344,7 @@ async def get_setup_status():
         "id": "config", "label": "Tell Rescoldo about your company",
         "done": config_valid,
         "required": True,
-        "help": "What you sell and who you sell to. Fill in Your company, or ask your agent to train Sellbird on your website.",
+        "help": "What you sell and who you sell to. Fill in Your company, or ask your agent to train Rescoldo on your website.",
     })
 
     # 6. Product trained
@@ -353,7 +353,7 @@ async def get_setup_status():
         "id": "product_trained", "label": "Teach Rescoldo your product",
         "done": product_trained,
         "required": True,
-        "help": "Rescoldo reads your website to learn what you sell. Ask your agent: \"Train Sellbird on my website.\"",
+        "help": "Rescoldo reads your website to learn what you sell. Ask your agent: \"Train Rescoldo on my website.\"",
     })
 
     # 7. LinkedIn (optional)
@@ -1948,7 +1948,7 @@ async def send_test_event():
     payload = {"id": "evt_test_" + uuid.uuid4().hex[:12], "type": events.TEST_EVENT,
                "created_at": datetime.now(timezone.utc).replace(tzinfo=None).isoformat(),
                "api_version": events.API_VERSION,
-               "data": {"message": "A test event from your Sellbird dashboard."}}
+               "data": {"message": "A test event from your Rescoldo dashboard."}}
     results = []
     async with httpx.AsyncClient(timeout=events.TIMEOUT_SECONDS, follow_redirects=False) as client:
         for ep, shown in zip(endpoints, events.describe_endpoints(config)):

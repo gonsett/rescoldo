@@ -1056,11 +1056,10 @@ async function loadRenameNotice() {
   if (!data || !data.show) { el.innerHTML = ''; return; }
   el.innerHTML =
     '<div class="card rename-card">' +
-      '<div><h3>Harvey is now Sellbird</h3>' +
+      '<div><h3>Harvey is now Rescoldo</h3>' +
         '<p class="muted">Same project, new name. Your settings, data and sign-in came with you. ' +
         'The <code>harvey</code> command still works for now; use <code>sellbird</code> from here on.</p></div>' +
       '<div class="rename-actions">' +
-        '<a class="btn btn-ghost" href="https://github.com/ethanplusai/sellbird#upgrading-from-harvey" target="_blank" rel="noopener">What changed</a>' +
         '<button class="btn btn-secondary" onclick="dismissRenameNotice()">Got it</button>' +
       '</div></div>';
 }
@@ -2207,7 +2206,7 @@ function sendingModeCard(m) {
       'websites and replies can try to steer what it writes. The first reply after you undo an opt-out waits too.</p>' +
     '<p class="muted">Counted as yours: ' + domains + (m.booking_page ? '; your booking page ' + escHtml(m.booking_page) : '') +
       '. Add others under <code>channels.email.link_domains</code> in <code>' + escHtml(m.file) + '</code>, or ' +
-      '<button type="button" class="linklike" onclick="copyPrompt(\'Add my other websites to channels.email.link_domains in Sellbird.\')">ask your agent</button>.</p>';
+      '<button type="button" class="linklike" onclick="copyPrompt(\'Add my other websites to channels.email.link_domains in Rescoldo.\')">ask your agent</button>.</p>';
   if (auto) {
     html += '<div class="convo-actions"><span class="muted">Turning it off works at once: emails autopilot ' +
       'approved that haven’t gone out come back to the Outbox.' +
@@ -2382,7 +2381,7 @@ function askAboutDraft(id) {
   const it = _desk.items.find(x => x.id === id);
   if (!it) return;
   const c = it.context || {};
-  copyPrompt('In Sellbird, rewrite the draft to ' + (c.contact || it.to_email) + (c.company ? ' at ' + c.company : '') +
+  copyPrompt('In Rescoldo, rewrite the draft to ' + (c.contact || it.to_email) + (c.company ? ' at ' + c.company : '') +
     ' (outbox id ' + id + '). Keep the reason it found, keep it short, and leave it waiting for my approval.');
 }
 
@@ -4051,7 +4050,7 @@ function numbersHtml(d) {
         '" aria-pressed="' + (v[0] === _numBreak) + '" onclick="setNumBreak(\'' + v[0] + '\')">' + v[1] + '</button>').join('') +
         '</span></span></h2><div id="num-break"></div></section>' +
     '</div>' +
-    '<p class="ask">Ask your coding agent: <b>"Which Sellbird campaign has the best reply rate, and why?"</b></p>';
+    '<p class="ask">Ask your coding agent: <b>"Which Rescoldo campaign has the best reply rate, and why?"</b></p>';
 }
 function numSpark(values, k) {
   const v = (values || []).slice(-30);
@@ -4127,7 +4126,7 @@ async function loadSuite() {
             (f.state !== 'on' ? '<span class="sc-hint">or ask your agent</span>' : '') + '</div>' : '') +
         '</div>').join('') + '</div></section>').join('') + '</div>' +
     '<p class="ask">Phone line and hosted forms need an address the internet can reach, so they are coming with hosted Rescoldo, not this app. ' +
-    'Ask your agent: <b>"What is left to switch on in Sellbird?"</b></p>';
+    'Ask your agent: <b>"What is left to switch on in Rescoldo?"</b></p>';
 }
 
 async function loadTodaySuite() {
@@ -4247,15 +4246,13 @@ function setupHtml(st, engine, mode, setup) {
       '<div class="theme-switch" role="group" aria-label="Appearance">' +
         [['auto', 'Match your computer', 'monitor'], ['light', 'Light', 'sun'], ['dark', 'Dark', 'moon']].map(t =>
           '<button type="button" data-theme-opt="' + t[0] + '" onclick="setTheme(\'' + t[0] + '\')" title="' + t[1] +
-          '" aria-label="' + t[1] + '">' + icon(t[2]) + '</button>').join('') + '</div></div>' +
-      '<div class="row"><div class="grow"><a class="follow-link" href="https://x.com/sellbirdagent" target="_blank" rel="noopener" ' +
-        'title="News and updates on X">' + icon('x') + '<span>Follow @sellbirdagent for releases and the roadmap</span></a></div></div></div>') +
+          '" aria-label="' + t[1] + '">' + icon(t[2]) + '</button>').join('') + '</div></div></div>') +
     sec('su-suite', 'Everything Rescoldo does', '<div class="w">' +
       row('suite', suite ? suite.on + ' of ' + suite.total + ' parts of the suite on' : 'Every part of the suite',
           'See every feature, what it does and what is left to switch on',
           suite && suite.total > suite.on ? (suite.total - suite.on) + ' to go' : '', 'wait') + '</div>') +
     '</div></div>' +
-    '<p class="ask">Your coding agent can do most of this for you. Ask it: <b>"Check my Sellbird setup and tell me what is left."</b></p>';
+    '<p class="ask">Your coding agent can do most of this for you. Ask it: <b>"Check my Rescoldo setup and tell me what is left."</b></p>';
 }
 
 const SETUP_ICONS = {company: 'company', campaigns: 'campaigns', signals: 'signals', discover: 'discover', leads: 'inboxes', mentionsetup: 'message',
@@ -4556,7 +4553,7 @@ async function loadMentionSetup() {
       (!s.on ? ' Add <code>' + escHtml(s.key) + '</code> to <code>mentions.sources</code> in ' + file + ' to use it.' : '') + '</p></div>' +
       '<span class="tag ' + state[1] + '">' + state[0] + '</span>' +
       (s.on && !s.ready && s.needs.length ? fixBtn('Add the key', 'settings', '', 'btn-secondary') : '') +
-      (!s.on ? '<button type="button" class="btn btn-sm btn-ghost" onclick="copyPrompt(' + jsq('Turn on the ' + s.label + ' source for Sellbird mentions (add ' + s.key + ' to mentions.sources).') + ')">Ask your agent</button>' : '') + '</div>';
+      (!s.on ? '<button type="button" class="btn btn-sm btn-ghost" onclick="copyPrompt(' + jsq('Turn on the ' + s.label + ' source for Rescoldo mentions (add ' + s.key + ' to mentions.sources).') + ')">Ask your agent</button>' : '') + '</div>';
   }).join('');
   el.innerHTML = (d.last_problems ? '<div class="banner wait mode-banner">' + icon('alert') + '<div><b>The last check had a problem</b><p>' +
       escHtml(d.last_problems) + '. The other sources still ran.</p></div></div>' : '') +
@@ -5104,7 +5101,7 @@ async function loadAgentConnect() {
     const sub = a.state === 'elsewhere' ? 'Uses the Rescoldo in ' + escHtml(a.detail) + '. Reconnect points it at this one.'
       : a.state === 'moved' ? 'Set up from another copy of Rescoldo. Reconnect points it at this one.'
       : a.state === 'blocked' ? escHtml(a.detail)
-      : a.state === 'connected' ? 'Ask it: "Open Sellbird" or "What needs me?"'
+      : a.state === 'connected' ? 'Ask it: "Open Rescoldo" or "What needs me?"'
       : 'Adds Rescoldo to its settings. Nothing else in them changes.';
     const nxt = _connectNext[a.agent];
     return '<div class="row"><div class="grow"><p class="t">' + escHtml(a.name) + '</p><p class="s">' + sub + '</p>' +
@@ -5345,7 +5342,7 @@ function eventsHtml(data) {
       '<p class="w-f">Set in ' + escHtml(data.config_file || 'sellbird.yaml') + '. The secret lives in .env, never in that file.</p></div>' +
       '<div class="w pad"><p class="t">Add an endpoint</p>' +
       '<p class="s" style="margin:4px 0 10px">Put this in ' + escHtml(data.config_file || 'sellbird.yaml') + ' and a long random value for the secret in .env. ' +
-      'Each request carries a <code>' + escHtml(data.signature_header || 'Sellbird-Signature') + '</code> header: an HMAC-SHA256 of the time and the body, made with your secret.</p>' +
+      'Each request carries a <code>' + escHtml(data.signature_header || 'Rescoldo-Signature') + '</code> header: an HMAC-SHA256 of the time and the body, made with your secret.</p>' +
       '<pre class="code-block">' + escHtml(sample) + '</pre></div></section>' +
     '<section class="sec"><h2>Recent events</h2><div class="w">' +
       (evRows || '<div class="row"><div class="grow"><p class="t">Nothing has happened yet</p>' +
@@ -5700,7 +5697,7 @@ async function loadTodayPage() {
   if (secs) { secs.dataset.ready = '1'; secs.classList.remove('pending'); }
 }
 
-const SIGNALS_PROMPT = 'Look at what I sell in Sellbird and suggest the signals that mark a good prospect for me. ' +
+const SIGNALS_PROMPT = 'Look at what I sell in Rescoldo and suggest the signals that mark a good prospect for me. ' +
   'Propose them with signals_propose so I can confirm them on the Signals screen.';
 
 // The steps a person follows to finish setting up, with the next one as the
@@ -5866,7 +5863,7 @@ async function loadCompany() {
         <button class="btn btn-secondary btn-sm" onclick="dismissProposedOffer()">Dismiss</button>
       </div>
     </div>` : ''}
-    <p class="desc">Each first email names something Rescoldo found about the prospect, says what it costs them, and offers this as the fix. Make it free, specific, and something you can deliver this week. ${o.entry ? '' : '<b>No offer yet</b>, so first emails end with a question instead. '}The easiest way to work it out is to ask your coding agent: <i>"Help me work out my Sellbird offer."</i></p>
+    <p class="desc">Each first email names something Rescoldo found about the prospect, says what it costs them, and offers this as the fix. Make it free, specific, and something you can deliver this week. ${o.entry ? '' : '<b>No offer yet</b>, so first emails end with a question instead. '}The easiest way to work it out is to ask your coding agent: <i>"Help me work out my Rescoldo offer."</i></p>
     <div class="form-group"><label class="form-label" for="offer-entry">Offer</label>
       <textarea class="form-input" id="offer-entry" rows="2" maxlength="300" placeholder="e.g. a written plan for getting you onto page one of Google">${ce(o.entry || '')}</textarea></div>
     <div class="offer-actions">

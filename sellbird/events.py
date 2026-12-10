@@ -45,7 +45,7 @@ logger = logging.getLogger("sellbird.events")
 EVENT_TYPES = ("lead.created", "reply.received", "meeting.booked", "stage.changed")
 TEST_EVENT = "test.ping"
 API_VERSION = "2026-11-22"
-SIGNATURE_HEADER = "Sellbird-Signature"
+SIGNATURE_HEADER = "Rescoldo-Signature"
 SIGNATURE_TOLERANCE_SECONDS = 300
 
 # Minutes to wait before each retry. After the last one the delivery is
@@ -163,9 +163,9 @@ async def _post(client, url: str, secret: str, payload: dict) -> tuple[int, str]
     body = json.dumps(payload, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
     headers = {
         "Content-Type": "application/json",
-        "User-Agent": "Sellbird-Webhooks/1",
-        "Sellbird-Event": payload["type"],
-        "Sellbird-Delivery": payload["id"],
+        "User-Agent": "Rescoldo-Webhooks/1",
+        "Rescoldo-Event": payload["type"],
+        "Rescoldo-Delivery": payload["id"],
         SIGNATURE_HEADER: sign(secret, body),
     }
     try:

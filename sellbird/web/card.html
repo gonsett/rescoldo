@@ -330,14 +330,14 @@ button:disabled { opacity: .55; cursor: default; }
   }
   // No Sellbird tab is open, and the host didn't open one: one quiet line.
   function fallback(where) {
-    quiet(where, 'Open Rescoldo in your side panel first, then click again.', 'Open Sellbird in your browser pane.');
+    quiet(where, 'Open Rescoldo in your side panel first, then click again.', 'Open Rescoldo in your browser pane.');
   }
   // The host never passed the click to Sellbird, so no tab could hear it.
   // Asking the agent works: its own call to dashboard_navigate goes through.
   function unpassed(where, page) {
     var app = host.name || 'This app';
     quiet(where, app + ' doesn’t pass card clicks to Rescoldo yet. Ask your agent instead.',
-          'Show ' + (page || 'today') + ' in my Sellbird tab.');
+          'Show ' + (page || 'today') + ' in my Rescoldo tab.');
   }
   function quiet(where, text, prompt) {
     var box = el('div', 'fb quiet');

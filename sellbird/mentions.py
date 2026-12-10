@@ -59,7 +59,7 @@ MIN_MINUTES_BETWEEN_CHECKS = 30
 LAST_CHECK_KEY = "mentions_last_check"
 LAST_REPORT_KEY = "mentions_last_report"
 TIMEOUT = 20.0
-USER_AGENT = "sellbird-mentions/1.0 (open-source; checks a few terms a few times a day)"
+USER_AGENT = "rescoldo-mentions/1.0 (open-source; checks a few terms a few times a day)"
 # The news index asks for no more than one request every five seconds, and
 # in practice refuses for longer than that. Requests are spaced well apart.
 NEWS_PAUSE_SECONDS = 15.0

@@ -115,7 +115,7 @@ def test_a_host_that_never_passes_the_click_on_says_so_and_asks_for_no_link(brow
     assert _calls(page) == ["dashboard_navigate"]                         # no link, no chat message
     fb = frame.locator(".fb").inner_text()
     assert "Claude doesn\u2019t pass card clicks to Rescoldo yet. Ask your agent instead." in fb
-    assert frame.locator(".fb input").input_value() == "Show outbox in my Sellbird tab."
+    assert frame.locator(".fb input").input_value() == "Show outbox in my Rescoldo tab."
     page.close()
 
 
