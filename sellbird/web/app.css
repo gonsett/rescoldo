@@ -699,6 +699,8 @@ tr:focus-within .row-action { opacity: 1; }
   background: var(--surface-2); color: var(--text-2);
 }
 .tl-icon .icon { width: 13px; height: 13px; }
+.tl-icon.is-ser { background: transparent; }
+.tl-icon .ser { width: 22px; height: 22px; display: block; }
 .tl-text { font-size: var(--fs-ui); color: var(--text); min-width: 0; overflow-wrap: anywhere; }
 .tl-text::first-letter { text-transform: uppercase; }
 .tl-agent { font-size: var(--fs-caption); color: var(--text-3); }

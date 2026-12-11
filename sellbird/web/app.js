@@ -359,6 +359,12 @@ function sourceLabel(s) {
 
 const AGENT_ICONS = {scout: 'discover', writer: 'pen', sender: 'campaigns', handler: 'message',
                      analyst: 'usage', user: 'contacts', main: 'refresh'};
+// Cada agente es un ser con nombre propio; su silueta firma lo que hizo.
+const SERES = {scout: 'Yesca', writer: 'Carbonilla', sender: 'Pavesa', handler: 'Fuelle', analyst: 'Temple'};
+function serIcon(agent) {
+  const n = own(SERES, agent);
+  return n ? '<img class="ser" src="/static/ser-' + n.toLowerCase() + '.svg" alt="">' : null;
+}
 // One plain sentence per logged action, from the details each agent records.
 function actionText(a) {
   const d = a.details || {};
@@ -3663,9 +3669,10 @@ async function loadActivity() {
     const label = dayLabel(a.created_at);
     if (label !== day) { day = label; html += '<div class="tl-day">' + escHtml(label) + '</div>'; }
     html += '<div class="tl-item' + (a.agent === 'main' ? ' quiet' : '') + '"><span class="tl-time">' + timeOfDay(a.created_at) + '</span>' +
-      '<span class="tl-icon">' + icon(own(AGENT_ICONS, a.agent) || 'activity') + '</span>' +
+      (serIcon(a.agent) ? '<span class="tl-icon is-ser">' + serIcon(a.agent) + '</span>'
+        : '<span class="tl-icon">' + icon(own(AGENT_ICONS, a.agent) || 'activity') + '</span>') +
       '<span class="tl-text">' + actionText(a) + '</span>' +
-      '<span class="tl-agent">' + escHtml(a.agent) + '</span></div>';
+      '<span class="tl-agent">' + escHtml(own(SERES, a.agent) || a.agent) + '</span></div>';
   }
   el.innerHTML = html + '</div></div>';
 }

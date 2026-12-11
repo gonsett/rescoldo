@@ -1330,8 +1330,8 @@ def main():
     project_root = str(PROJECT_ROOT)
 
     parser = argparse.ArgumentParser(
-        prog="sellbird",
-        description="Sellbird — the open-source outreach platform. Make the first move.",
+        prog=Path(sys.argv[0]).stem or "rescoldo",
+        description="Rescoldo: prospección que corre en tu compu. Basado en Sellbird (AGPL-3.0).",
     )
     subparsers = parser.add_subparsers(dest="command")
 
