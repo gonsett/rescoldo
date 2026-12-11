@@ -1,0 +1,26 @@
+name: Instalación
+
+# Prueba lo mismo que promete el README: instalar desde GitHub y que el comando
+# `rescoldo` arranque, en una máquina limpia de cada sistema.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  instalar:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar desde GitHub
+        run: pip install "git+https://github.com/${{ github.repository }}@${{ github.sha }}"
+      - name: El comando rescoldo arranca
+        run: rescoldo --help
+      - name: La alternativa python -m sellbird arranca
+        run: python -m sellbird --help
