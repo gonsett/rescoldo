@@ -1330,7 +1330,7 @@ def main():
     project_root = str(PROJECT_ROOT)
 
     parser = argparse.ArgumentParser(
-        prog=Path(sys.argv[0]).stem or "rescoldo",
+        prog=(Path(sys.argv[0]).stem if Path(sys.argv[0]).stem not in ("", "__main__", "-c") else "rescoldo"),
         description="Rescoldo: prospección que corre en tu compu. Basado en Sellbird (AGPL-3.0).",
     )
     subparsers = parser.add_subparsers(dest="command")

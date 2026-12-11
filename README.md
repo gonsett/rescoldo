@@ -42,6 +42,8 @@ rescoldo dashboard    # abre el panel en tu compu
 rescoldo run          # arranca el agente
 ```
 
+Si Windows bloquea `rescoldo.exe` (pasa con el Control de aplicaciones inteligente, que frena programas nuevos sin firma), usá `python -m sellbird` en su lugar: es el mismo comando, por ejemplo `python -m sellbird dashboard`.
+
 El panel abre en `http://127.0.0.1:5555` con un enlace privado que imprime el propio comando. No compartas ese enlace: es la llave del panel.
 
 ## Lo que necesita
